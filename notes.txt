@@ -1,0 +1,9 @@
+ mix local.hex --force && mix archive.install hex phx_new --force
+ $ mix local.hex --force; mix archive.install hex phx_new --force | cat
+
+mix phx.new time_manager --app time_manager --module TimeManager --database postgres --no-html --no-assets --no-live
+mix ecto.create
+mix phx.gen.json Accounts User users username:string:unique email:string:unique
+mix phx.gen.json Time Clock clocks time:utc_datetime status:boolean user_id:references:users
+ mix phx.gen.json Time WorkingTime working_times start:naive_datetime end:naive_datetime user_id:references:users
+  mix ecto.migrate
